@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoCAD Ürün Kataloğu</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header class="ust">
+  <div class="marka">AutoCAD Ürün Kataloğu <span class="alt">seçimini yap, çizimi bul</span></div>
+  <nav class="sekmeler" aria-label="Bölümler">
+    <button class="sekme etkin" data-bolum="sihirbaz">Sihirbaz</button>
+    <button class="sekme" data-bolum="katalog">Katalog</button>
+    <button class="sekme" data-bolum="dusum">Düşüm</button>
+    <button class="sekme" data-bolum="eksik">Eksik çizimler</button>
+  </nav>
+  <button class="dugme hayalet" id="yeniBasla">Baştan başla</button>
+</header>
+
+<div id="bolumSihirbaz">
+  <nav class="iz" id="iz" aria-label="Verilen cevaplar"></nav>
+
+  <main class="sahne" id="sahne">
+    <section class="soru-alani">
+      <h1 class="soru" id="soru" tabindex="-1">Yükleniyor…</h1>
+      <div class="secenekler" id="secenekler" role="group" aria-labelledby="soru"></div>
+      <div class="alt-cubuk"><button class="dugme hayalet" id="geri">← Geri</button></div>
+    </section>
+    <aside class="serbest">
+      <h2>Listede yok mu?</h2>
+      <p class="aciklama">Değeri yaz. Çizimi yoksa sonuç ekranında bu seçime çizim atayabilirsin; değer bir sonraki seçimde listede çıkar.</p>
+      <form id="serbestForm" autocomplete="off">
+        <label class="gizli-etiket" for="serbestGirdi">Listede olmayan değer</label>
+        <div class="girdi-sar">
+          <input id="serbestGirdi" type="text" placeholder="Değer yaz">
+          <span class="birim" id="serbestBirim"></span>
+        </div>
+        <button class="dugme ana" type="submit">Bu değeri kullan</button>
+        <p class="uyari" id="serbestUyari" role="status"></p>
+      </form>
+    </aside>
+  </main>
+
+  <section class="sonuc gizli" id="sonuc">
+    <div class="durum" id="durum"></div>
+    <div class="sablon gizli" id="sablon"></div>
+    <div class="sonuc-gövde" id="sonucGovde"></div>
+  </section>
+</div>
+
+<div class="gizli" id="bolumKatalog">
+  <div class="suzgec">
+    <label class="gizli-etiket" for="ara">Çizim ara</label>
+    <input id="ara" type="search" placeholder="Ara: ürün, dosya adı, çizimdeki yazı">
+    <div class="cipler" id="kategoriCip"></div>
+    <label class="tik"><input type="checkbox" id="yalnizKontrol"> Yalnız kontrol edilecekler</label>
+    <span class="adet" id="katalogAdet"></span>
+  </div>
+  <div class="izgara" id="izgara"></div>
+</div>
+
+<div class="gizli" id="bolumDusum">
+  <div class="sablon dusum-kap">
+    <div class="sb-sol">
+      <h1>Düşüm</h1>
+      <p class="sb-ipucu" style="margin:0 0 12px">Çerçeve <code>E_DUSUM</code>, tarama ayrı <code>E_HATCH</code> katmanında (formatta %30 şeffaf): diğer taramalardan gözle ayrılır.</p>
+      <div class="sb-sekil" role="radiogroup" aria-label="Şekil">
+        <label><input type="radio" name="mnSekil" value="dortgen" checked> Dörtgen</label>
+        <label><input type="radio" name="mnSekil" value="yuvarlak"> Yuvarlak</label>
+      </div>
+      <div class="sb-alanlar">
+        <label data-sekil="dortgen">En (mm) <input id="mnEn" inputmode="decimal" placeholder="1000"></label>
+        <label data-sekil="dortgen">Yükseklik (mm) <input id="mnYuk" inputmode="decimal" placeholder="2200"></label>
+        <label data-sekil="yuvarlak" class="gizli">Çap (mm) <input id="mnCap" inputmode="decimal" placeholder="600"></label>
+        <label>Tarama deseni <select id="mnDesen"><option>ANSI31</option><option>ANSI32</option><option>ANSI37</option><option>NET</option><option>DOTS</option><option>SOLID</option></select></label>
+        <label>Tarama ölçeği <input id="mnOlcek" inputmode="decimal" placeholder="otomatik"></label>
+        <label>Şeffaflık (%) <input id="mnSef" inputmode="decimal" placeholder="katmandan (30)"></label>
+      </div>
+      <p class="sb-bilgi" id="mnAlan"></p>
+      <div class="sb-dugmeler">
+        <button class="dugme ana" id="mnKopyala">Panoya kopyala</button>
+        <a class="dugme hayalet gizli" id="mnIndir" download>DWG indir</a>
+      </div>
+      <p class="sb-durum" id="mnDurum" role="status" aria-live="polite"></p>
+    </div>
+    <div class="sb-sag"><div class="sb-resim" id="mnResim" role="img" aria-label="Düşüm önizlemesi"></div>
+      <p class="onizleme-not">Önizleme yaklaşıktır. Alan geometriden hesaplanır, çizime yazılmaz.</p></div>
+  </div>
+</div>
+
+<div class="gizli" id="bolumEksik">
+  <div class="eksik-kap">
+    <h1>Eksik çizimler</h1>
+    <p class="aciklama" id="eksikOzet"></p>
+    <div id="eksikTablo"></div>
+  </div>
+</div>
+
+<dialog id="pencere" aria-labelledby="pencereBaslik">
+  <div class="pencere-ust">
+    <h2 id="pencereBaslik"></h2>
+    <button class="dugme hayalet" id="pencereKapat">Kapat</button>
+  </div>
+  <div class="pencere-ic" id="pencereIc"></div>
+</dialog>
+
+<div class="bildirim gizli" id="bildirim" role="status"></div>
+<div class="ac-popup gizli" id="acPopup" role="status" aria-live="polite" data-asama="bekle">
+  <span class="ac-isaret" aria-hidden="true"></span>
+  <div class="ac-metin"><strong id="acPopupBaslik"></strong><span id="acPopupMetin"></span></div>
+  <button class="ac-kapat" id="acPopupKapat" type="button" aria-label="Bildirimi kapat">&times;</button>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

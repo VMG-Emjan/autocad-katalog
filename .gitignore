@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# Ortam / yerel ayar
+.env
+
+# Üretilen paket, önizleme ve yedekler
+AutoCAD-Urun-Katalogu.zip
+uretilen/*
+!uretilen/envanter.json
+!uretilen/katalog.json
+onizleme/
+_yedek/
+_test/
+
+# Kullanıcı verisi
+veri/
+
+# Firma formatı, üretici kataloğu ve çizimler (depoya girmez)
+kaynak/
+Cizimler/
+Referans Projeler/
+*.dwg
+*.DWG
+*.dxf
+*.DXF
+*.pdf
