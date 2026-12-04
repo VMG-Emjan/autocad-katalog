@@ -1,5 +1,7 @@
 # AutoCAD Ürün Kataloğu
 
+> 🇹🇷 **Türkçe sürüm:** Bu projenin Türkçe belgeli hâli [Releases → Türkçe sürüm](https://github.com/VMG-Emjan/cad-urun-katalogu/releases/tag/turkce) altında. *(A Turkish-language edition is available under Releases.)*
+
 A local web application that finds technical drawings (DWG) of roof / facade products through a question-and-answer wizard and transfers them to AutoCAD.
 
 ## What it does
